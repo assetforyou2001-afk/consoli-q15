@@ -1,0 +1,275 @@
+<!--
+=============================================================
+  ACCOUNTING VISUAL COMPONENTS
+  - Component 1: Brain Flow (6-second problem solving)
+  - Component 2: Why The Formula Works
+  
+  Two self-contained HTML snippets. Drop each into its own
+  container/modal/page. All styles are scoped via wrapper
+  classes (.bf-* and .wf-*) so they won't collide.
+  
+  Tested as plain HTML. For React: wrap return statement
+  with the markup and convert `class` → `className`.
+=============================================================
+-->
+
+
+<!-- ============================================================= -->
+<!-- COMPONENT 1: BRAIN FLOW - "15초 안에 끝내는 뇌 흐름"            -->
+<!-- ============================================================= -->
+
+<div class="bf-wrap">
+  <style>
+    .bf-wrap { font-family: 'Inter', system-ui, -apple-system, sans-serif; max-width: 680px; margin: 0 auto; padding: 16px; color: #2C2C2A; }
+    .bf-wrap * { box-sizing: border-box; }
+    .bf-intro { font-size: 14px; color: #2C2C2A; margin-bottom: 16px; line-height: 1.6; font-weight: 500; }
+    .bf-problem-box { background: #FBEAF0; border-radius: 12px; padding: 16px; margin-bottom: 20px; font-size: 14px; line-height: 1.9; color: #2C2C2A; }
+    .bf-hl-red { background: #F7C1C1; padding: 2px 6px; border-radius: 4px; font-weight: 500; color: #501313; }
+    .bf-hl-yellow { background: #FAC775; padding: 2px 6px; border-radius: 4px; font-weight: 500; color: #412402; }
+    .bf-hl-purple { background: #CECBF6; padding: 2px 6px; border-radius: 4px; font-weight: 500; color: #26215C; }
+    .bf-hl-gray { color: #5F5E5A; text-decoration: line-through; }
+    .bf-stream { display: flex; flex-direction: column; gap: 10px; }
+    .bf-thought { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; animation: bf-slide .4s ease; }
+    .bf-scan { background: #F1EFE8; }
+    .bf-skip { background: #F1EFE8; }
+    .bf-alert { background: #FCEBEB; }
+    .bf-lock { background: #EEEDFE; }
+    .bf-win { background: #EAF3DE; }
+    .bf-emoji { font-size: 22px; flex-shrink: 0; line-height: 1.3; }
+    .bf-body { flex: 1; }
+    .bf-title { font-size: 15px; font-weight: 500; line-height: 1.4; }
+    .bf-meta { font-size: 14px; margin-top: 6px; line-height: 1.5; font-weight: 500; }
+    .bf-scan .bf-title { color: #2C2C2A; } .bf-scan .bf-meta { color: #444441; }
+    .bf-skip .bf-title { color: #444441; } .bf-skip .bf-meta { color: #2C2C2A; }
+    .bf-alert .bf-title { color: #501313; } .bf-alert .bf-meta { color: #791F1F; }
+    .bf-lock .bf-title { color: #26215C; } .bf-lock .bf-meta { color: #3C3489; }
+    .bf-win .bf-title { color: #173404; } .bf-win .bf-meta { color: #27500A; }
+    @keyframes bf-slide { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+    .bf-timer { display: inline-block; background: #2C2C2A; color: #F1EFE8; font-size: 12px; padding: 3px 9px; border-radius: 10px; margin-left: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; }
+    .bf-divider { display: flex; align-items: center; gap: 10px; margin: 20px 0 12px; }
+    .bf-divider-line { flex: 1; height: 0.5px; background: rgba(0,0,0,0.1); }
+    .bf-divider-text { font-size: 13px; color: #2C2C2A; font-weight: 500; }
+    .bf-final { background: #EEEDFE; border-radius: 14px; padding: 20px; margin-top: 16px; }
+    .bf-final h3 { font-size: 15px; color: #26215C; margin: 0 0 12px; font-weight: 500; }
+    .bf-formula-line { font-size: 18px; color: #26215C; font-weight: 500; text-align: center; padding: 14px; background: white; border-radius: 8px; margin: 8px 0; }
+    .bf-formula-note { font-size: 13px; color: #3C3489; text-align: center; margin-top: 8px; font-weight: 500; }
+    .bf-answer { background: #534AB7; color: #EEEDFE; padding: 16px; border-radius: 10px; text-align: center; margin-top: 14px; }
+    .bf-answer-big { font-size: 24px; font-weight: 500; }
+    .bf-answer-small { font-size: 13px; color: #CECBF6; margin-top: 4px; font-weight: 500; }
+    .bf-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; font-size: 12px; font-weight: 500; }
+    .bf-legend-item { padding: 4px 10px; border-radius: 8px; }
+  </style>
+
+  <div class="bf-intro">
+    👀 문제 펼친 순간부터 답 찍을 때까지 — 15초 안에 끝내는 뇌 흐름
+  </div>
+
+  <div class="bf-legend">
+    <span class="bf-legend-item bf-hl-red">🚨 시그널</span>
+    <span class="bf-legend-item bf-hl-purple">🎯 핵심숫자</span>
+    <span class="bf-legend-item bf-hl-yellow">❓ 질문</span>
+    <span class="bf-legend-item bf-hl-gray">🗑️ 함정/무시</span>
+  </div>
+
+  <div class="bf-problem-box">
+    <span class="bf-hl-gray">Port owns 100% of Salem Inc. On January 1, Year 1,</span>
+    Port <span class="bf-hl-red">sold</span> Salem delivery equipment <span class="bf-hl-red">at a gain</span>.
+    <span class="bf-hl-gray">Port owned the equipment for two years and used a 5 year straight line depreciation rate</span> with no residual value.
+    <span class="bf-hl-purple">Salem is using a three year straight line</span> depreciation rate with no residual value.
+    In the consolidated income statement, Salem's recorded <span class="bf-hl-yellow">depreciation expense for year 1 will be decreased by</span>:
+  </div>
+
+  <div class="bf-divider">
+    <div class="bf-divider-line"></div>
+    <div class="bf-divider-text">🧠 뇌 속에서 일어나는 일</div>
+    <div class="bf-divider-line"></div>
+  </div>
+
+  <div class="bf-stream">
+    <div class="bf-thought bf-scan">
+      <div class="bf-emoji">👁️</div>
+      <div class="bf-body">
+        <div class="bf-title">맨 끝 질문부터 본다 <span class="bf-timer">0.5초</span></div>
+        <div class="bf-meta">"decreased by" → 아 감가상각비 깎는 거 묻네</div>
+      </div>
+    </div>
+    <div class="bf-thought bf-lock">
+      <div class="bf-emoji">🔓</div>
+      <div class="bf-body">
+        <div class="bf-title">바로 공식 소환 <span class="bf-timer">1초</span></div>
+        <div class="bf-meta">Gain × 1/UL → 이거 쓰는 문제구나 OK</div>
+      </div>
+    </div>
+    <div class="bf-thought bf-alert">
+      <div class="bf-emoji">🚨</div>
+      <div class="bf-body">
+        <div class="bf-title">"sold at a gain" 스캔 <span class="bf-timer">2초</span></div>
+        <div class="bf-meta">엄마→딸 매각 + 이익 → 가짜이익 패턴 확정</div>
+      </div>
+    </div>
+    <div class="bf-thought bf-skip">
+      <div class="bf-emoji">🗑️</div>
+      <div class="bf-body">
+        <div class="bf-title">Port 5년, 2년? <span class="bf-timer">3초</span></div>
+        <div class="bf-meta">→ 다 무시. 이미 판 사람 정보 = 함정 99%</div>
+      </div>
+    </div>
+    <div class="bf-thought bf-lock">
+      <div class="bf-emoji">🎯</div>
+      <div class="bf-body">
+        <div class="bf-title">"Salem is using 3-year" 캐치 <span class="bf-timer">4초</span></div>
+        <div class="bf-meta">현재진행 = 지금 쓰는 애 = 핵심숫자 GET → 3</div>
+      </div>
+    </div>
+    <div class="bf-thought bf-scan">
+      <div class="bf-emoji">⚡</div>
+      <div class="bf-body">
+        <div class="bf-title">머릿속 계산기 <span class="bf-timer">5초</span></div>
+        <div class="bf-meta">1 ÷ 3 = 0.3333... = 33.33%</div>
+      </div>
+    </div>
+    <div class="bf-thought bf-win">
+      <div class="bf-emoji">✅</div>
+      <div class="bf-body">
+        <div class="bf-title">보기 B 찍고 다음 문제 <span class="bf-timer">6초</span></div>
+        <div class="bf-meta">33.33% 가 보기에 있음 → 확정</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bf-final">
+    <h3>🧬 뇌 구조화 (이거만 머릿속에 있으면 됨)</h3>
+    <div class="bf-formula-line">감가상각비 감소 = Gain × <span style="color:#A32D2D">1/UL</span></div>
+    <div class="bf-formula-note">⚠️ UL = 현재 쓰는 회사 내용연수 (Salem)</div>
+    <div class="bf-answer">
+      <div class="bf-answer-big">1/3 = 33.33% → B</div>
+      <div class="bf-answer-small">총 소요시간: 6초 ⚡</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================= -->
+<!-- COMPONENT 2: WHY FORMULA - "왜 이 공식이 되는지"                -->
+<!-- ============================================================= -->
+
+<div class="wf-wrap">
+  <style>
+    .wf-wrap { font-family: 'Inter', system-ui, -apple-system, sans-serif; max-width: 680px; margin: 0 auto; padding: 16px; color: #2C2C2A; }
+    .wf-wrap * { box-sizing: border-box; }
+    .wf-section { background: #ffffff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .wf-section-title { font-size: 15px; font-weight: 500; color: #2C2C2A; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .wf-section-num { background: #534AB7; color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+    .wf-intuition { font-size: 14px; color: #2C2C2A; line-height: 1.6; font-weight: 500; }
+    .wf-price-row { display: flex; gap: 10px; align-items: stretch; margin: 12px 0; }
+    .wf-price-card { flex: 1; padding: 14px; border-radius: 10px; text-align: center; }
+    .wf-real-price { background: #EAF3DE; }
+    .wf-fake-price { background: #FCEBEB; }
+    .wf-price-label { font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+    .wf-real-price .wf-price-label { color: #173404; }
+    .wf-fake-price .wf-price-label { color: #501313; }
+    .wf-price-val { font-size: 22px; font-weight: 500; }
+    .wf-real-price .wf-price-val { color: #3B6D11; }
+    .wf-fake-price .wf-price-val { color: #A32D2D; }
+    .wf-gain-marker { display: inline-block; background: #FAEEDA; color: #633806; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 500; margin-top: 4px; }
+    .wf-divide-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .wf-year-slot { background: #FBEAF0; border-radius: 8px; padding: 12px; text-align: center; }
+    .wf-year-slot.wf-real { background: #EAF3DE; }
+    .wf-year-slot-label { font-size: 11px; font-weight: 500; margin-bottom: 4px; color: #4B1528; }
+    .wf-year-slot.wf-real .wf-year-slot-label { color: #173404; }
+    .wf-year-slot-val { font-size: 16px; font-weight: 500; color: #A32D2D; }
+    .wf-year-slot.wf-real .wf-year-slot-val { color: #3B6D11; }
+    .wf-caption { text-align: center; font-size: 13px; font-weight: 500; margin-top: 6px; }
+    .wf-caption-red { color: #A32D2D; }
+    .wf-caption-green { color: #3B6D11; }
+    .wf-compare-box { background: #FAEEDA; border-radius: 10px; padding: 14px; margin: 12px 0; }
+    .wf-compare-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 14px; }
+    .wf-compare-label { color: #633806; font-weight: 500; }
+    .wf-compare-val { color: #412402; font-weight: 500; font-size: 16px; }
+    .wf-compare-divider { height: 0.5px; background: #BA7517; opacity: 0.4; margin: 4px 0; }
+    .wf-extra-highlight { background: #534AB7; color: white; padding: 12px 16px; border-radius: 10px; text-align: center; margin-top: 12px; font-size: 15px; font-weight: 500; }
+    .wf-extra-small { font-size: 12px; color: #CECBF6; margin-top: 4px; font-weight: 500; }
+    .wf-aha-box { background: #EEEDFE; border-radius: 12px; padding: 18px; text-align: center; }
+    .wf-aha-emoji { font-size: 36px; margin-bottom: 8px; }
+    .wf-aha-title { font-size: 16px; font-weight: 500; color: #26215C; margin-bottom: 8px; }
+    .wf-aha-intuition { font-size: 14px; color: #3C3489; line-height: 1.6; font-weight: 500; }
+    .wf-aha-formula { font-size: 18px; font-weight: 500; color: #3C3489; background: white; border-radius: 8px; padding: 12px; margin-top: 10px; }
+    .wf-arrow-down { text-align: center; font-size: 20px; color: #888780; margin: 6px 0; }
+  </style>
+
+  <div class="wf-section">
+    <div class="wf-section-title"><span class="wf-section-num">1</span> Salem이 산 가격 vs 진짜 가격</div>
+    <div class="wf-intuition">엄마가 마진 붙여서 비싸게 팔았기 때문에 Salem은 <strong>부풀려진 가격</strong>으로 장부에 기록</div>
+    <div class="wf-price-row">
+      <div class="wf-price-card wf-real-price">
+        <div class="wf-price-label">진짜 원가</div>
+        <div class="wf-price-val">600</div>
+        <div class="wf-gain-marker">Port 장부가</div>
+      </div>
+      <div class="wf-price-card wf-fake-price">
+        <div class="wf-price-label">Salem 산 가격</div>
+        <div class="wf-price-val">900</div>
+        <div class="wf-gain-marker">600 + Gain 300</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf-section">
+    <div class="wf-section-title"><span class="wf-section-num">2</span> Salem은 부풀려진 가격을 3년에 나눔</div>
+    <div class="wf-intuition">Salem 입장에선 900에 샀으니까 900을 3년에 걸쳐 감가상각</div>
+    <div class="wf-arrow-down">⬇️</div>
+    <div class="wf-divide-row">
+      <div class="wf-year-slot"><div class="wf-year-slot-label">Year 1</div><div class="wf-year-slot-val">300</div></div>
+      <div class="wf-year-slot"><div class="wf-year-slot-label">Year 2</div><div class="wf-year-slot-val">300</div></div>
+      <div class="wf-year-slot"><div class="wf-year-slot-label">Year 3</div><div class="wf-year-slot-val">300</div></div>
+    </div>
+    <div class="wf-caption wf-caption-red">매년 300씩 감가상각 (Salem 장부)</div>
+  </div>
+
+  <div class="wf-section">
+    <div class="wf-section-title"><span class="wf-section-num">3</span> 근데 진짜로는 600짜리잖아</div>
+    <div class="wf-intuition">연결재무제표는 진짜 원가 기준으로 봐야 함 → 600을 3년에 나눠야 맞음</div>
+    <div class="wf-arrow-down">⬇️</div>
+    <div class="wf-divide-row">
+      <div class="wf-year-slot wf-real"><div class="wf-year-slot-label">Year 1</div><div class="wf-year-slot-val">200</div></div>
+      <div class="wf-year-slot wf-real"><div class="wf-year-slot-label">Year 2</div><div class="wf-year-slot-val">200</div></div>
+      <div class="wf-year-slot wf-real"><div class="wf-year-slot-label">Year 3</div><div class="wf-year-slot-val">200</div></div>
+    </div>
+    <div class="wf-caption wf-caption-green">매년 200이 맞는 금액 (연결 기준)</div>
+  </div>
+
+  <div class="wf-section">
+    <div class="wf-section-title"><span class="wf-section-num">4</span> 차이 = 매년 깎아야 할 금액</div>
+    <div class="wf-compare-box">
+      <div class="wf-compare-row">
+        <span class="wf-compare-label">Salem이 계산한 감가상각</span>
+        <span class="wf-compare-val">300</span>
+      </div>
+      <div class="wf-compare-row">
+        <span class="wf-compare-label">원래 맞는 감가상각</span>
+        <span class="wf-compare-val">- 200</span>
+      </div>
+      <div class="wf-compare-divider"></div>
+      <div class="wf-compare-row">
+        <span class="wf-compare-label">초과분 (깎아야 할 금액)</span>
+        <span class="wf-compare-val">100</span>
+      </div>
+    </div>
+    <div class="wf-extra-highlight">
+      100 = Gain 300 ÷ 3년
+      <div class="wf-extra-small">= Gain × 1/UL</div>
+    </div>
+  </div>
+
+  <div class="wf-aha-box">
+    <div class="wf-aha-emoji">💡</div>
+    <div class="wf-aha-title">아하 모먼트</div>
+    <div class="wf-aha-intuition">
+      Salem이 매년 <strong>"Gain ÷ UL"만큼</strong> 더 감가상각하고 있어<br>
+      → 그만큼 매년 깎아주면 됨
+    </div>
+    <div class="wf-aha-formula">
+      감가상각비 감소 = <span style="color:#A32D2D">Gain × 1/UL</span>
+    </div>
+  </div>
+</div>
